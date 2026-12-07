@@ -31,7 +31,7 @@ jobs:
   build:
     # Self-hosted, like every other workflow in this org — GitHub-hosted minutes are budgeted and
     # an exhausted budget blocks hosted runners outright rather than queuing.
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
@@ -81,7 +81,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
